@@ -20,16 +20,16 @@ public class Humain {
 		return argent;
 	}
 	
-	private void parler(String texte) {
+	protected void parler(String texte) {
 		System.out.println("(" + nom +") - "+ texte);
 		
 	}
-	private void gagnerArgent(int gain) {
+	protected void gagnerArgent(int gain) {
 		argent += gain;
 		
 		
 	}
-	private void perdreArgent(int perte) {
+	protected void perdreArgent(int perte) {
 		argent -= perte;
 		
 	}
@@ -46,13 +46,13 @@ public class Humain {
 	
 	public void acheter(String bien, int prix) {
 		if(argent >= prix) {
-			parler("J'ai "+ argent +"sous en poche . Je vais pouvoir"
-		+"m'offrir"+ bien +"à"+prix+"sous");
+			parler("J'ai "+ argent + "sous en poche . Je vais pouvoir "
+		+"m'offrir "+ bien +"à "+ prix + "sous ");
 			perdreArgent(prix);
 			
 		}
 		else {
-			parler("J'ai plus un sous en poche");
+			parler("Je n'ai plus que " + argent + "sous en poche. Je ne peux même pas m'offrir un kimono à " + prix + "sous. ");;
 		}
 		
 		
